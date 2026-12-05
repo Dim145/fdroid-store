@@ -691,7 +691,7 @@ function StatusBadge({ status, scanning }: { status: GithubSourceStatus; scannin
 
 /** Build the public URL pointing at a release tag for the source's
  *  forge (the public instance when there's no ``base_url``, as on the
- *  backend). Returns null without a tag, or when the host isn't an
+ *  backend). Returns null without a tag, or when the host isn't a plain
  *  http(s) URL. Also used by the New App page's resolved-release card. */
 export function releaseTagUrl(
   source: Pick<GithubSource, "provider" | "base_url" | "repo" | "last_release_tag">,
@@ -714,7 +714,14 @@ export function releaseTagUrl(
   } else {
     return null;
   }
-  if (!/^https?:\/\//i.test(host)) return null;
+  // ``base_url`` can be what the user is typing on the New App page, and
+  // it ends up in an ``href``: allow only a plain web URL (scheme, host
+  // or [IPv6], optional port, sub-path), anchored at both ends, rather
+  // than just checking the scheme prefix. Anything else (userinfo,
+  // query, fragment, ...) gets no link.
+  if (!/^https?:\/\/(?:[a-z0-9.-]+|\[[0-9a-f:.]+\])(?::\d{1,5})?(?:\/[\w.~%-]+)*$/i.test(host)) {
+    return null;
+  }
   return `${host}/${repo}${path}`;
 }
 

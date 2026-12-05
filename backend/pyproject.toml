@@ -33,10 +33,11 @@ dependencies = [
     # 0.0.20 has two CVEs (path traversal + DoS); 0.0.28 fixed both.
     # 0.0.29 hardens RFC 2231 continuation parsing on uploaded headers.
     "python-multipart>=0.0.29",
-    # 1.7.1 patched an unvalidated-redirect-URI on InvalidScopeError in
-    # the OpenIDImplicit / OpenIDHybrid grants. We don't expose those
-    # grants, but the floor bump is free hardening.
-    "authlib>=1.7.1",
+    # 1.9.1 closes the 2026 batch: ID-token nonce check driven by the
+    # untrusted token itself (parse_id_token, used by our OIDC login),
+    # unverified JWS JSON serialisation, zero-length / PEM-disguised HMAC
+    # keys, plus server-side grant issues we don't expose.
+    "authlib>=1.9.1",
     "httpx>=0.28",
     "arq>=0.28",
     # redis-py 7.x is out, but arq 0.28 still pins ``redis<6``; the bump has
