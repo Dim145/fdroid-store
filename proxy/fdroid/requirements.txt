@@ -38,7 +38,7 @@ detect-installer==0.2.1
     # via
     #   -c backend/requirements.txt
     #   fastapi-cloud-cli
-dnspython==2.8.0
+dnspython==2.9.2
     # via
     #   -c backend/requirements.txt
     #   email-validator

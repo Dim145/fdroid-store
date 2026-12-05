@@ -51,7 +51,7 @@ asyncpg==0.31.0
     # via fdroid-store-backend (backend/pyproject.toml)
 attrs==26.1.0
     # via aiohttp
-authlib==1.8.0
+authlib==1.9.10
     # via fdroid-store-backend (backend/pyproject.toml)
 bcrypt==5.0.0
     # via pwdlib
@@ -100,7 +100,7 @@ deprecated==1.3.1
     # via limits
 detect-installer==0.2.1
     # via fastapi-cloud-cli
-dnspython==2.8.0
+dnspython==2.9.2
     # via email-validator
 email-validator==2.3.0
     # via
@@ -161,7 +161,7 @@ jmespath==1.1.0
     #   aiobotocore
     #   boto3
     #   botocore
-joserfc==1.7.5
+joserfc==1.8.0
     # via authlib
 limits==5.8.0
     # via slowapi
@@ -216,7 +216,7 @@ pure-eval==0.2.4
     # via stack-data
 pwdlib==0.3.1
     # via fdroid-store-backend (backend/pyproject.toml)
-pyasn1==0.6.4
+pyasn1==0.6.5
     # via
     #   pyasn1-modules
     #   webauthn
