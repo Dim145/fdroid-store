@@ -188,8 +188,11 @@ async def get_api_key_from_basic_auth(
         return None
     if ":" not in decoded:
         return None
-    _, password = decoded.split(":", 1)
-    return await _api_key_from_secret(password, db)
+    # The Basic "password" field carries the API key (fdr_<prefix>_<secret>),
+    # never a user password: named for what it is, so the SHA-256 lookup
+    # hash in _hash_api_secret isn't mistaken for password hashing.
+    _, api_secret = decoded.split(":", 1)
+    return await _api_key_from_secret(api_secret, db)
 
 
 async def get_principal(
