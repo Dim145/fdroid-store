@@ -515,8 +515,25 @@ fields (name, description, links, categories) without re-typing.
 
 ## Changelog
 
-Notable changes between 1.0.0 and 1.5.1 — pure bug fixes are omitted,
+Notable changes between 1.0.0 and 1.5.2 — pure bug fixes are omitted,
 this is the operator-relevant summary.
+
+### 1.5.2 — dependency security update
+
+- **Closes the 26 open Dependabot alerts** (#128 to #153), 1 of them
+  **critical**: `authlib` 1.8.0 → 1.9.10 (8 advisories; the OIDC login
+  client was exposed to one of them, an ID-token nonce check driven by
+  the token itself), `dnspython` → 2.9.2 (backend and APK proxy),
+  `pyasn1` → 0.6.5, `joserfc` → 1.8.0, `next` 16.4.2 → 16.4.6 and
+  `i18next` → 26.7.2; plus `dompurify` → 3.5.0 (npm audit) and, on the
+  build / dev side only, `undici` → 7.30.1, `minimatch` → 11.0.10 and
+  `cross-spawn` → 7.1.2.
+- Hardening, no behaviour change for normal setups: the release link of a
+  self-hosted GitLab / Gitea source is only shown for a plain http(s)
+  base URL.
+- No configuration or schema change. Every image carries fixes: pull
+  `:1.5.2` and redeploy the backend, worker, frontend and, if you run it,
+  the APK source proxy.
 
 ### 1.5.1 — dependency security update
 
